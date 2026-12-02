@@ -17,8 +17,10 @@ jobs:
           python-version: "3.11"
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
-      - name: Run Squeeze Engine, ML & API Tests
-        run: pytest backend/tests -v
+      - name: Run Secret Scan & Squeeze Engine, ML & API Tests
+        run: |
+          python scripts/check_secrets.py
+          python -m pytest backend/tests -v
 
   build-frontend:
     runs-on: ubuntu-latest
