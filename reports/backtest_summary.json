@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "source": "sqlite:market_history.db",
+    "rows": 285600,
+    "symbols": 100,
+    "days": 29.74
+  },
+  "recommended_threshold": 90,
+  "taker_fee_per_side_pct": 0.04,
+  "slippage_pct": 0.05,
+  "cooldown_seconds": 3600,
+  "results": [
+    {
+      "threshold": 60,
+      "alert_count": 2205,
+      "precision_pct": 25.94,
+      "avg_move_pct": -0.0136,
+      "avg_net_move_pct": -0.1436,
+      "worst_adverse_move_pct": -50.8797,
+      "avg_adverse_move_pct": -1.1218,
+      "profit_factor": 0.8741,
+      "max_drawdown_pct": 99.48,
+      "win_rate_net_pct": 43.13
+    },
+    {
+      "threshold": 70,
+      "alert_count": 1377,
+      "precision_pct": 28.4,
+      "avg_move_pct": -0.0122,
+      "avg_net_move_pct": -0.1422,
+      "worst_adverse_move_pct": -50.8797,
+      "avg_adverse_move_pct": -1.2387,
+      "profit_factor": 0.8862,
+      "max_drawdown_pct": 98.89,
+      "win_rate_net_pct": 43.5
+    },
+    {
+      "threshold": 80,
+      "alert_count": 956,
+      "precision_pct": 28.56,
+      "avg_move_pct": 0.1018,
+      "avg_net_move_pct": -0.0282,
+      "worst_adverse_move_pct": -42.3294,
+      "avg_adverse_move_pct": -1.1386,
+      "profit_factor": 0.9762,
+      "max_drawdown_pct": 88.97,
+      "win_rate_net_pct": 44.25
+    },
+    {
+      "threshold": 90,
+      "alert_count": 393,
+      "precision_pct": 28.5,
+      "avg_move_pct": 0.222,
+      "avg_net_move_pct": 0.092,
+      "worst_adverse_move_pct": -42.3294,
+      "avg_adverse_move_pct": -0.8944,
+      "profit_factor": 1.0962,
+      "max_drawdown_pct": 68.79,
+      "win_rate_net_pct": 47.33
+    }
+  ],
+  "rule_only_results": [
+    {
+      "threshold": 60,
+      "alert_count": 1006,
+      "precision_pct": 27.04,
+      "avg_move_pct": 0.0486,
+      "avg_net_move_pct": -0.0814,
+      "worst_adverse_move_pct": -50.8797,
+      "avg_adverse_move_pct": -1.1376,
+      "profit_factor": 0.9285,
+      "max_drawdown_pct": 92.68,
+      "win_rate_net_pct": 44.43
+    },
+    {
+      "threshold": 70,
+      "alert_count": 1006,
+      "precision_pct": 27.04,
+      "avg_move_pct": 0.0486,
+      "avg_net_move_pct": -0.0814,
+      "worst_adverse_move_pct": -50.8797,
+      "avg_adverse_move_pct": -1.1376,
+      "profit_factor": 0.9285,
+      "max_drawdown_pct": 92.68,
+      "win_rate_net_pct": 44.43
+    },
+    {
+      "threshold": 80,
+      "alert_count": 0,
+      "precision_pct": null,
+      "avg_move_pct": null,
+      "avg_net_move_pct": null,
+      "worst_adverse_move_pct": null,
+      "avg_adverse_move_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct": null,
+      "win_rate_net_pct": null
+    },
+    {
+      "threshold": 90,
+      "alert_count": 0,
+      "precision_pct": null,
+      "avg_move_pct": null,
+      "avg_net_move_pct": null,
+      "worst_adverse_move_pct": null,
+      "avg_adverse_move_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct": null,
+      "win_rate_net_pct": null
+    }
+  ],
+  "chart_path": "C:\\Users\\ranah\\OneDrive\\Desktop\\project 2 for booming bulls\\reports\\backtest_chart.svg"
+}

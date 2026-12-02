@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: liquidationai-secret-scan
+        name: LiquidationAI Regex Secret Scanner
+        entry: python scripts/check_secrets.py
+        language: system
+        pass_filenames: false

@@ -1,0 +1,307 @@
+{
+  "headline_metric": "macro_squeeze_pr_auc",
+  "dataset_source": "sqlite:market_history.db",
+  "dataset_summary": {
+    "rows": 285600,
+    "symbols": 100,
+    "days": 29.74,
+    "class_counts": {
+      "NEUTRAL": 266343,
+      "SHORT_SQUEEZE": 9817,
+      "LONG_SQUEEZE": 9440
+    }
+  },
+  "train_samples": 228476,
+  "test_samples": 57120,
+  "ml_kept": true,
+  "keep_reason": "Calibrated ML squeeze PR-AUC (0.0857) > Rule-based (0.0397)",
+  "calibration_method": "isotonic",
+  "macro_squeeze_pr_auc": 0.0857,
+  "macro_pr_auc": 0.3839,
+  "macro_f1": 0.3227,
+  "log_loss": 0.249,
+  "false_positive_rate": 0.0,
+  "secondary_accuracy": 0.9379,
+  "per_class": {
+    "NEUTRAL": {
+      "support": 53573,
+      "precision": 0.9379,
+      "recall": 1.0,
+      "f1": 0.968,
+      "pr_auc": 0.9803
+    },
+    "SHORT_SQUEEZE": {
+      "support": 2086,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.1063
+    },
+    "LONG_SQUEEZE": {
+      "support": 1461,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.065
+    }
+  },
+  "confusion_matrix": [
+    [
+      53573,
+      0,
+      0
+    ],
+    [
+      2086,
+      0,
+      0
+    ],
+    [
+      1461,
+      0,
+      0
+    ]
+  ],
+  "baselines": {
+    "always_neutral": {
+      "macro_squeeze_pr_auc": 0.0311,
+      "macro_pr_auc": 0.3333,
+      "macro_f1": 0.3227,
+      "log_loss": 0.8579,
+      "false_positive_rate": 0.0,
+      "secondary_accuracy": 0.9379,
+      "per_class": {
+        "NEUTRAL": {
+          "support": 53573,
+          "precision": 0.9379,
+          "recall": 1.0,
+          "f1": 0.968,
+          "pr_auc": 0.9379
+        },
+        "SHORT_SQUEEZE": {
+          "support": 2086,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pr_auc": 0.0365
+        },
+        "LONG_SQUEEZE": {
+          "support": 1461,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pr_auc": 0.0256
+        }
+      },
+      "confusion_matrix": [
+        [
+          53573,
+          0,
+          0
+        ],
+        [
+          2086,
+          0,
+          0
+        ],
+        [
+          1461,
+          0,
+          0
+        ]
+      ]
+    },
+    "rule_based": {
+      "macro_squeeze_pr_auc": 0.0397,
+      "macro_pr_auc": 0.3429,
+      "macro_f1": 0.3491,
+      "log_loss": 0.7109,
+      "false_positive_rate": 0.0268,
+      "secondary_accuracy": 0.9152,
+      "per_class": {
+        "NEUTRAL": {
+          "support": 53573,
+          "precision": 0.9403,
+          "recall": 0.9732,
+          "f1": 0.9565,
+          "pr_auc": 0.9493
+        },
+        "SHORT_SQUEEZE": {
+          "support": 2086,
+          "precision": 0.0882,
+          "recall": 0.0542,
+          "f1": 0.0671,
+          "pr_auc": 0.0526
+        },
+        "LONG_SQUEEZE": {
+          "support": 1461,
+          "precision": 0.0566,
+          "recall": 0.0151,
+          "f1": 0.0238,
+          "pr_auc": 0.0268
+        }
+      },
+      "confusion_matrix": [
+        [
+          52139,
+          1087,
+          347
+        ],
+        [
+          1953,
+          113,
+          20
+        ],
+        [
+          1358,
+          81,
+          22
+        ]
+      ]
+    }
+  },
+  "reliability_table": {
+    "ece": 0.018,
+    "bins": [
+      {
+        "bin": "0.0-0.1",
+        "count": 45473,
+        "mean_pred_prob": 0.0476,
+        "empirical_freq": 0.0359,
+        "abs_gap": 0.0117
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 11479,
+        "mean_pred_prob": 0.12,
+        "empirical_freq": 0.1596,
+        "abs_gap": 0.0396
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 163,
+        "mean_pred_prob": 0.226,
+        "empirical_freq": 0.4785,
+        "abs_gap": 0.2526
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 5,
+        "mean_pred_prob": 0.3119,
+        "empirical_freq": 1.0,
+        "abs_gap": 0.6881
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 0,
+        "mean_pred_prob": null,
+        "empirical_freq": null,
+        "abs_gap": null
+      }
+    ]
+  },
+  "regime_clusters": {
+    "2": "CROWDED_SHORTS",
+    "1": "CROWDED_LONGS",
+    "3": "CASCADE_VOLATILE",
+    "0": "LOW_VOL_COIL"
+  },
+  "walk_forward_folds": [
+    {
+      "fold": 1,
+      "train_size": 47596,
+      "val_size": 47600,
+      "positives_neutral": 44765,
+      "positives_short": 1348,
+      "positives_long": 1487,
+      "short_pr_auc": 0.0587,
+      "long_pr_auc": 0.0516,
+      "macro_squeeze_pr_auc": 0.0552,
+      "macro_f1": 0.344
+    },
+    {
+      "fold": 2,
+      "train_size": 95196,
+      "val_size": 47600,
+      "positives_neutral": 43869,
+      "positives_short": 1733,
+      "positives_long": 1998,
+      "short_pr_auc": 0.0641,
+      "long_pr_auc": 0.0799,
+      "macro_squeeze_pr_auc": 0.072,
+      "macro_f1": 0.3367
+    },
+    {
+      "fold": 3,
+      "train_size": 142796,
+      "val_size": 47600,
+      "positives_neutral": 44291,
+      "positives_short": 1596,
+      "positives_long": 1713,
+      "short_pr_auc": 0.0666,
+      "long_pr_auc": 0.0772,
+      "macro_squeeze_pr_auc": 0.0719,
+      "macro_f1": 0.334
+    },
+    {
+      "fold": 4,
+      "train_size": 190396,
+      "val_size": 47600,
+      "positives_neutral": 44128,
+      "positives_short": 1790,
+      "positives_long": 1682,
+      "short_pr_auc": 0.0606,
+      "long_pr_auc": 0.0815,
+      "macro_squeeze_pr_auc": 0.0711,
+      "macro_f1": 0.329
+    },
+    {
+      "fold": 5,
+      "train_size": 237996,
+      "val_size": 47600,
+      "positives_neutral": 44811,
+      "positives_short": 1781,
+      "positives_long": 1008,
+      "short_pr_auc": 0.1025,
+      "long_pr_auc": 0.05,
+      "macro_squeeze_pr_auc": 0.0762,
+      "macro_f1": 0.3526
+    }
+  ],
+  "embargo_steps": 4
+}
