@@ -60,6 +60,8 @@ export default function App() {
   const [validation, setValidation] = useState<ValidationMetricsResponse | null>(null);
   const [wsLive, setWsLive] = useState<boolean>(false);
   const [refreshTick, setRefreshTick] = useState<number>(0);
+  const [cardsPage, setCardsPage] = useState<number>(1);
+  const CARDS_PAGE_SIZE = 24;
 
   const loadLogAndMetrics = useCallback(async () => {
     const [histRes, valRes] = await Promise.allSettled([
@@ -474,20 +476,54 @@ export default function App() {
           </>
         )}
 
-        {navSection === "cards" && (
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredItems.map((item) => (
-              <SignalCard
-                key={item.snapshot.symbol}
-                item={item}
-                onSelectChart={(sym) => {
-                  setSelectedSymbol(sym);
-                  setNavSection("charts");
-                }}
-              />
-            ))}
-          </section>
-        )}
+        {navSection === "cards" && (() => {
+          const totalCardPages = Math.max(1, Math.ceil(filteredItems.length / CARDS_PAGE_SIZE));
+          const safeCardsPage = Math.min(cardsPage, totalCardPages);
+          const cardStart = (safeCardsPage - 1) * CARDS_PAGE_SIZE;
+          const visibleCards = filteredItems.slice(cardStart, cardStart + CARDS_PAGE_SIZE);
+          return (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>
+                  Showing {filteredItems.length === 0 ? 0 : cardStart + 1}–{Math.min(cardStart + visibleCards.length, filteredItems.length)} of {filteredItems.length} cards
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safeCardsPage <= 1}
+                    onClick={() => setCardsPage(Math.max(1, safeCardsPage - 1))}
+                    className="px-2.5 py-1 rounded bg-[#12161c] border border-[#1e242d] disabled:opacity-40 hover:text-white"
+                  >
+                    Prev
+                  </button>
+                  <span className="font-mono-num">
+                    Page {safeCardsPage} / {totalCardPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safeCardsPage >= totalCardPages}
+                    onClick={() => setCardsPage(Math.min(totalCardPages, safeCardsPage + 1))}
+                    className="px-2.5 py-1 rounded bg-[#12161c] border border-[#1e242d] disabled:opacity-40 hover:text-white"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {visibleCards.map((item) => (
+                  <SignalCard
+                    key={item.snapshot.symbol}
+                    item={item}
+                    onSelectChart={(sym) => {
+                      setSelectedSymbol(sym);
+                      setNavSection("charts");
+                    }}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         {(navSection === "screener" || navSection === "audit") && (
           <HistoricalLog
